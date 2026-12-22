@@ -14,7 +14,7 @@ const isValidEmail = (email) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 };
 
-// Registration
+// User Registration
 router.post("/register", async(req, res) => {
     try {
         const { name, email, password } = req.body;
@@ -66,7 +66,7 @@ router.post("/register", async(req, res) => {
 
         await newUser.save();
 
-        res.status(201).json({
+        return res.status(201).json({
             message: "Registration successful!",
             user: {
                 id: newUser._id,
@@ -77,13 +77,15 @@ router.post("/register", async(req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
+        console.error("Registration Error:", error);
+
+        return res.status(500).json({
             message: "Registration failed"
         });
     }
 });
 
-// Login
+// User Login
 router.post("/login", async(req, res) => {
     try {
         const { email, password } = req.body;
@@ -132,9 +134,9 @@ router.post("/login", async(req, res) => {
             }
         );
 
-        res.status(200).json({
+        return res.status(200).json({
             message: "Login successful!",
-            token,
+            token: token,
             user: {
                 id: user._id,
                 name: user.name,
@@ -144,7 +146,9 @@ router.post("/login", async(req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
+        console.error("Login Error:", error);
+
+        return res.status(500).json({
             message: "Login failed"
         });
     }

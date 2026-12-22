@@ -1,12 +1,19 @@
 import React, { useState } from "react";
+import "./App.css";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 
 function App() {
-    const [user, setUser] = useState(null);
-    const [token, setToken] = useState("");
+    const [user, setUser] = useState(() => {
+        const savedUser = localStorage.getItem("user");
+        return savedUser ? JSON.parse(savedUser) : null;
+    });
+
+    const [token, setToken] = useState(
+        localStorage.getItem("token") || ""
+    );
 
     const handleLogin = (userData, authToken) => {
         setUser(userData);
@@ -25,9 +32,7 @@ function App() {
     };
 
     return ( <
-        div className = "app" >
-
-        {
+        div className = "app" > {
             user ? ( <
                 Dashboard user = { user }
                 token = { token }
@@ -49,19 +54,13 @@ function App() {
         <
         footer className = "footer" >
         <
-        h3 > Women Support Portal < /h3>
-
-        <
+        h3 > Women Support Portal < /h3> <
         p >
         Empowering Women.Ensuring Safety.Building Confidence. <
-        /p>
-
-        <
+        /p> <
         p > ©2026 Women Support Portal.All Rights Reserved. <
         /p> <
-        /footer>
-
-        <
+        /footer> <
         /div>
     );
 }

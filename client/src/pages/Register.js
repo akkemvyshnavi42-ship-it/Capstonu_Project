@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import "../App.css";
 
 function Register() {
     const [name, setName] = useState("");
@@ -10,32 +11,55 @@ function Register() {
         e.preventDefault();
 
         try {
+            const API_URL =
+                process.env.REACT_APP_API_URL || "http://localhost:5000";
+
             const response = await axios.post(
-                "http://localhost:5000/api/auth/register", { name, email, password }
+                `${API_URL}/api/auth/register`, {
+                    name: name,
+                    email: email,
+                    password: password
+                }
             );
 
-            alert(response.data.message);
-        } catch (error) {
-            let message = "Registration failed";
+            alert(response.data.message || "Registration successful!");
 
-            if (error.response && error.response.data) {
-                message = error.response.data.message;
-            }
+            setName("");
+            setEmail("");
+            setPassword("");
+
+        } catch (error) {
+            const message =
+                (error.response &&
+                    error.response.data &&
+                    error.response.data.message) ||
+                "Registration failed. Please try again.";
 
             alert(message);
         }
     };
 
     return ( <
-        div >
+        div className = "auth-container" >
         <
-        h2 > Women Support Portal - Register < /h2>
+        div className = "auth-card" >
+
+        <
+        div className = "auth-icon" > 💚 < /div>
+
+        <
+        h1 > Join Our Safe Space < /h1>
+
+        <
+        p > Create your Women Support Portal account < /p>
 
         <
         form onSubmit = { handleRegister } >
+
         <
+        label > Full Name < /label> <
         input type = "text"
-        placeholder = "Enter Name"
+        placeholder = "Enter your full name"
         value = { name }
         onChange = {
             (e) => setName(e.target.value) }
@@ -43,11 +67,9 @@ function Register() {
         >
 
         <
-        br / > < br / >
-
-        <
+        label > Email Address < /label> <
         input type = "email"
-        placeholder = "Enter Email"
+        placeholder = "Enter your email"
         value = { email }
         onChange = {
             (e) => setEmail(e.target.value) }
@@ -55,23 +77,30 @@ function Register() {
         >
 
         <
-        br / > < br / >
-
-        <
+        label > Password < /label> <
         input type = "password"
-        placeholder = "Enter Password"
+        placeholder = "Create a password"
         value = { password }
         onChange = {
             (e) => setPassword(e.target.value) }
-        required /
+        required minLength = "6" /
         >
 
         <
-        br / > < br / >
+        button type = "submit" >
+        Create Account <
+        /button>
 
         <
-        button type = "submit" > Register < /button> <
-        /form> <
+        /form>
+
+        <
+        p className = "auth-note" >
+        Your safety and privacy matter to us. <
+        /p>
+
+        <
+        /div> <
         /div>
     );
 }
